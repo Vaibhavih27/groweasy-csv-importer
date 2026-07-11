@@ -2,8 +2,8 @@
 
 Upload any CSV export (Facebook Lead Ads, Google Ads, Excel sheets, real-estate CRM exports, manually created sheets — any column layout) and this app uses Gemini to intelligently map it into GrowEasy's fixed CRM lead schema.
 
-**Live app:** _[add your deployed frontend URL here]_
-**Backend API:** _[add your deployed backend URL here]_
+**Live app:** https://groweasy-csv-importer-is4w.vercel.app
+**Backend API:** https://groweasy-csv-importer-64zm.onrender.com
 
 ## How it works
 
@@ -59,4 +59,4 @@ Runs on `http://localhost:3000`.
 
 ## Author
 
-_[Your name]_ — submitted for the Software Developer (Full-Time) position at GrowEasy.
+Vaibhavi Hatture — submitted for the Software Developer (Full-Time) position at GrowEasy.
