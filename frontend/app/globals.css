@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f6f7f3;
+  --ink: #141e1a;
+  --surface: #ffffff;
+  --line: #dfe3db;
+  --accent: #2f6f5e;
+  --accent-soft: #d6e5e0;
+  --signal-amber: #c78a04;
+  --signal-red: #b23f37;
+  --signal-blue: #3a6ea5;
+  --signal-green: #2f8f5b;
+}
+
+.dark {
+  --paper: #0f1613;
+  --ink: #e9ede7;
+  --surface: #18211d;
+  --line: #2f3a33;
+  --accent: #5cb29b;
+  --accent-soft: #21362f;
+  --signal-amber: #e0a53c;
+  --signal-red: #d66960;
+  --signal-blue: #6c9ed6;
+  --signal-green: #5cbf89;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal-amber: var(--signal-amber);
+  --color-signal-red: var(--signal-red);
+  --color-signal-blue: var(--signal-blue);
+  --color-signal-green: var(--signal-green);
+  --font-display: var(--font-display-src);
+  --font-body: var(--font-body-src);
+  --font-mono-ui: var(--font-mono-src);
+}
+
+body {
+  background-color: var(--paper);
+  color: var(--ink);
+}
+
+.sticky-th {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background-color: var(--surface);
+}
