@@ -13,6 +13,11 @@ export const env = {
   maxRetries: parseInt(process.env.MAX_RETRIES ?? "3", 10),
   retryBaseDelayMs: parseInt(process.env.RETRY_BASE_DELAY_MS ?? "800", 10),
   maxFileSizeMb: parseInt(process.env.MAX_FILE_SIZE_MB ?? "5", 10),
+
+  // Optional: if unset, imports still run but nothing is persisted
+  // (see config/db.ts). Set to a MongoDB Atlas connection string to
+  // enable saving imported leads.
+  mongodbUri: process.env.MONGODB_URI ?? "",
 };
 
 /** Called only when a request actually needs the AI — not at server

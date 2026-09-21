@@ -1,5 +1,8 @@
+import { randomUUID } from "crypto";
 import { Request, Response } from "express";
 import { assertAiConfigured, env } from "../config/env";
+import { isDbConnected } from "../config/db";
+import { LeadModel } from "../models/Lead";
 import { chunkRows, parseCsvBuffer } from "../services/csvService";
 import { extractBatchWithAi } from "../services/aiService";
 import { validateExtractedLead } from "../services/validationService";
@@ -87,6 +90,23 @@ export async function handleImport(req: Request, res: Response): Promise<void> {
     });
   }
 
+  // Persist successfully-imported leads, if a database is configured.
+  // This never blocks or fails the response the user already saw — if
+  // saving fails, we log it and still report the in-memory summary,
+  // since the AI-mapping result itself is still valid and usable.
+  let persisted = false;
+  if (imported.length > 0 && isDbConnected()) {
+    const importBatchId = randomUUID();
+    try {
+      await LeadModel.insertMany(
+        imported.map((lead) => ({ ...lead, importBatchId }))
+      );
+      persisted = true;
+    } catch (err) {
+      console.error("[importController] Failed to save leads to MongoDB:", err);
+    }
+  }
+
   const summary: ImportSummary = {
     totalRows: rows.length,
     totalImported: imported.length,
@@ -95,6 +115,23 @@ export async function handleImport(req: Request, res: Response): Promise<void> {
     skipped,
   };
 
-  writeEvent(res, { type: "result", data: summary });
+  writeEvent(res, { type: "result", data: summary, persisted });
   res.end();
+}
+
+/**
+ * GET /api/leads
+ * Returns previously imported leads from MongoDB, most recent first.
+ * Requires MONGODB_URI to be configured; otherwise responds 503 so the
+ * frontend can distinguish "no leads yet" from "persistence not set up".
+ */
+export async function listLeads(_req: Request, res: Response): Promise<void> {
+  if (!isDbConnected()) {
+    throw new HttpError(
+      503,
+      "Database is not connected. Set MONGODB_URI to enable saved-lead history."
+    );
+  }
+  const leads = await LeadModel.find().sort({ importedAt: -1 }).limit(500).lean();
+  res.json({ count: leads.length, leads });
 }

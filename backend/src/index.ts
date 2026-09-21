@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { env } from "./config/env";
+import { connectDb } from "./config/db";
 import { importRouter } from "./routes/importRoutes";
 import { errorHandler } from "./middleware/errorHandler";
 
@@ -17,6 +18,11 @@ app.use("/api", importRouter);
 
 app.use(errorHandler);
 
-app.listen(env.port, () => {
-  console.log(`GrowEasy CSV Importer backend listening on port ${env.port}`);
-});
+async function start(): Promise<void> {
+  await connectDb();
+  app.listen(env.port, () => {
+    console.log(`GrowEasy CSV Importer backend listening on port ${env.port}`);
+  });
+}
+
+start();

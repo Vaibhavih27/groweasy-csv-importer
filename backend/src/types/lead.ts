@@ -67,5 +67,5 @@ export interface SkippedRecord {
 export type ImportProgressEvent =
   | { type: "progress"; batchIndex: number; totalBatches: number; processedRows: number; totalRows: number }
   | { type: "batch_error"; batchIndex: number; message: string }
-  | { type: "result"; data: ImportSummary }
+  | { type: "result"; data: ImportSummary; persisted: boolean }
   | { type: "error"; message: string };

@@ -1,6 +1,6 @@
 import { NextFunction, Request, Response, Router } from "express";
 import { csvUpload } from "../middleware/upload";
-import { handleImport } from "../controllers/importController";
+import { handleImport, listLeads } from "../controllers/importController";
 
 function asyncHandler(
   fn: (req: Request, res: Response) => Promise<void>
@@ -17,3 +17,5 @@ importRouter.post(
   csvUpload.single("file"),
   asyncHandler(handleImport)
 );
+
+importRouter.get("/leads", asyncHandler(listLeads));
