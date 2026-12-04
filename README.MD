@@ -74,4 +74,4 @@ Runs on `http://localhost:3000`.
 
 ## Author
 
-Vaibhavi Hatture — submitted for the Software Developer (Full-Time) position at GrowEasy.
+Vaibhavi Hatture — Built as a full-stack project using Next.js, Express and Gemini.
